@@ -1,0 +1,14 @@
+{
+  "name": "dv-vendor-prod",
+  "owner": {
+    "name": "DataVendor"
+  },
+  "description": "Prepare a private upload for HUD evaluation and verify delivery on DataVendor.",
+  "plugins": [
+    {
+      "name": "datavendor",
+      "source": "./plugins/datavendor",
+      "description": "Prepare a private upload for HUD evaluation and verify delivery on DataVendor."
+    }
+  ]
+}

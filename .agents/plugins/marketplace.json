@@ -1,0 +1,17 @@
+{
+  "name": "dv-vendor-prod",
+  "plugins": [
+    {
+      "name": "datavendor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/datavendor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

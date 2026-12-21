@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "datavendor": {
+      "type": "http",
+      "url": "https://api.datavendor.ai/v2/mcp"
+    }
+  }
+}
