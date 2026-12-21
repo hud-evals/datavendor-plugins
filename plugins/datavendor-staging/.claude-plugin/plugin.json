@@ -1,0 +1,10 @@
+{
+  "name": "datavendor-staging",
+  "version": "0.10.0",
+  "description": "Prepare a private upload for HUD evaluation and verify delivery on DataVendor.",
+  "author": {
+    "name": "DataVendor"
+  },
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.hud.ai/privacy-policy"
+}

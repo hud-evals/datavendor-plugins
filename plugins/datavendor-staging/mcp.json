@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "datavendor-staging": {
+      "type": "streamable-http",
+      "url": "https://api.preprod.datavendor.ai/v2/mcp"
+    }
+  }
+}

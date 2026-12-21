@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "datavendor-staging": {
+      "type": "http",
+      "url": "https://api.preprod.datavendor.ai/v2/mcp"
+    }
+  }
+}

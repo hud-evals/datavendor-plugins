@@ -1,0 +1,17 @@
+{
+  "name": "dv-vendor-staging",
+  "plugins": [
+    {
+      "name": "datavendor-staging",
+      "source": {
+        "source": "local",
+        "path": "./plugins/datavendor-staging"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
