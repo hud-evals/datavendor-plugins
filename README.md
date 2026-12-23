@@ -1,6 +1,6 @@
-# datavendor-staging 0.10.0
+# datavendor-staging 0.12.0
 
-Prepare a private upload for HUD evaluation and verify delivery on DataVendor.
+Prepare a private upload for DataVendor evaluation and verify delivery on DataVendor.
 
 This marketplace is public. Restart the client after installing or upgrading, then sign in to `https://api.preprod.datavendor.ai/v2/mcp` when it asks.
 

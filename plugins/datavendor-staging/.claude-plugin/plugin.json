@@ -1,7 +1,7 @@
 {
   "name": "datavendor-staging",
-  "version": "0.10.0",
-  "description": "Prepare a private upload for HUD evaluation and verify delivery on DataVendor.",
+  "version": "0.12.0",
+  "description": "Prepare a private upload for DataVendor evaluation and verify delivery on DataVendor.",
   "author": {
     "name": "DataVendor"
   },

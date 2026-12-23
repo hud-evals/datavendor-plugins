@@ -1,10 +1,24 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "datavendor-staging",
-  "version": "0.10.0",
-  "description": "Prepare a private upload for HUD evaluation and verify delivery on DataVendor.",
+  "version": "0.12.0",
+  "description": "Prepare a private upload for DataVendor evaluation and verify delivery on DataVendor.",
   "author": {
     "name": "DataVendor"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DataVendor Staging",
+        "shortDescription": "Prepare a private upload for DataVendor evaluation and verify delivery on DataVendor.",
+        "developerName": "DataVendor",
+        "category": "Productivity",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg",
+        "brandColor": "#FFBE00",
+        "privacyPolicyURL": "https://www.hud.ai/privacy-policy"
+      }
+    }
+  }
 }

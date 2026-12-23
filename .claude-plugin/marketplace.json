@@ -3,12 +3,12 @@
   "owner": {
     "name": "DataVendor"
   },
-  "description": "Prepare a private upload for HUD evaluation and verify delivery on DataVendor.",
+  "description": "Prepare a private upload for DataVendor evaluation and verify delivery on DataVendor.",
   "plugins": [
     {
       "name": "datavendor-staging",
       "source": "./plugins/datavendor-staging",
-      "description": "Prepare a private upload for HUD evaluation and verify delivery on DataVendor."
+      "description": "Prepare a private upload for DataVendor evaluation and verify delivery on DataVendor."
     }
   ]
 }
