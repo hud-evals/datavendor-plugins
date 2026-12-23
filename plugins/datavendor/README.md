@@ -1,6 +1,6 @@
 # datavendor
 
-Prepare a private upload for HUD evaluation and verify delivery on DataVendor.
+Prepare a private upload for DataVendor evaluation and verify delivery on DataVendor.
 
 Install `datavendor@dv-vendor-prod` in Codex or Claude Code from the `dv-vendor-prod` marketplace. Use the included Skills: `datavendor-onboarding`, `datavendor-assets`. Do not install duplicate copies with `dv skill install`. Verify that exactly one connection points to `https://api.datavendor.ai/v2/mcp` before signing in.
 

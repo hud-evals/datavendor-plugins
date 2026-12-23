@@ -1,6 +1,6 @@
 ---
 name: datavendor-assets
-description: Help a vendor upload an asset for the HUD team to evaluate, verify a transfer and its data version, or review DataVendor asset metadata with the dv CLI.
+description: Help a vendor upload an asset for the DataVendor team to evaluate, verify a transfer and its data version, or review DataVendor asset metadata with the dv CLI.
 ---
 
 # Upload and verify a DataVendor asset
@@ -24,11 +24,11 @@ The standalone CLI needs no MCP connection. For `datavendor-staging` or `dataven
 5. Show the team, source, type, sample or full dataset and route. After the source and agreement checks below and explicit approval, upload the sample with `dv --profile "$PROFILE" upload "$SOURCE" --type "$TYPE" --sample --via "$VIA" --expect-env "$ENV" --expect-team "$TEAM_ID" --progress`. Omit `--sample` only for an approved full dataset. Match the preflight flags exactly. If any option changes, repeat preflight and get fresh approval. Never drop either destination check. Do not resume, change metadata or write listings through these plugins.
 6. Stop after verification. Call `get_my_asset` with the returned asset ID. Verify the team and asset ID, then match the receipt to both the current version and the latest attempt. Report a pending or failed attempt separately, even if an older version succeeded.
 
-## Prepare an upload for HUD evaluation
+## Prepare an upload for DataVendor evaluation
 
 Tell the vendor before asking for approval:
 
-> This upload shares a new asset or sample and its metadata with your team and HUD for evaluation. Uploading alone gives buyers no access. I’ll stop after checking what arrived. Creating or changing a listing takes a separate confirmation.
+> This upload shares a new asset or sample and its metadata with your team and DataVendor for evaluation. Uploading alone gives buyers no access. I’ll stop after checking what arrived. Creating or changing a listing takes a separate confirmation.
 
 For a plugin, use the private account check above and the included `datavendor-onboarding` guide for sign-in recovery. For standalone use, check the selected profile privately with `dv --profile "$PROFILE" auth whoami` and follow `dv skill show datavendor-onboarding` for setup. Confirm the account, endpoint, and team before reading inventory. Stop on access denial or a team mismatch.
 
@@ -50,7 +50,7 @@ Check the source locally for unrelated files, sensitive data, credentials, priva
 
 Where available, run `dv --profile "$PROFILE" --output json asset preflight "$SOURCE" --type "$TYPE"` locally with the intended source and type. Include the planned `--via` and `--sample` options if applicable. For either plugin use the guarded command above. Stop on a nonzero exit or missing readiness. The checks cannot guarantee write access.
 
-Summarize the selected source without its path, the destination team, and the type for private confirmation. Wait for explicit approval. Set SOURCE locally to the confirmed absolute path and TYPE to the chosen slug. For a new full asset using the standalone CLI only, run `dv --profile "$PROFILE" upload "$SOURCE" --type "$TYPE" --progress`. Never infer `--sample` from a request for HUD evaluation. A sample needs explicit approval because buyers with access to a listing containing it can download its files.
+Summarize the selected source without its path, the destination team, and the type for private confirmation. Wait for explicit approval. Set SOURCE locally to the confirmed absolute path and TYPE to the chosen slug. For a new full asset using the standalone CLI only, run `dv --profile "$PROFILE" upload "$SOURCE" --type "$TYPE" --progress`. Never infer `--sample` from a request for DataVendor evaluation. A sample needs explicit approval because buyers with access to a listing containing it can download its files.
 
 - On `type_required` or `asset_type_closed`, check available types again. Confirm any change before retrying.
 - On `secrets_in_folder`, stop. Ask the vendor to remove sensitive files and review the source again. Never override the check through a plugin. For the standalone CLI only, add `--allow-secret-files` only with explicit approval to send those files. Approval covers this upload and its `dv --profile "$PROFILE" upload resume "$ASSET"`.
@@ -70,7 +70,7 @@ For either plugin, require `dv --profile "$PROFILE" --output json asset verify "
 
 If the transfer is still sending, checking, or reading, check again later. Do not resume a transfer through either plugin. For the standalone CLI only, confirm the original team and source and obtain approval before `dv --profile "$PROFILE" upload resume "$ASSET"`. Stop on failure or uncertainty.
 
-Only confirm delivery when the status is `finished` and the team, asset type, and current data version match. A missing version leaves delivery unverified. For a plugin, require the matching `get_my_asset` result and successful CLI verification. Give the vendor a private receipt containing only `environment`, `team_id`, `asset_id`, `expected_version` and `status=verified` from that check. Never send it automatically. For standalone use, report the asset ID, observed status, data version and next step. Say which actions you took. Upload success alone cannot confirm HUD notification or evaluation. Stop here unless the vendor requested a metadata review.
+Only confirm delivery when the status is `finished` and the team, asset type, and current data version match. A missing version leaves delivery unverified. For a plugin, require the matching `get_my_asset` result and successful CLI verification. Give the vendor a private receipt containing only `environment`, `team_id`, `asset_id`, `expected_version` and `status=verified` from that check. Never send it automatically. For standalone use, report the asset ID, observed status, data version and next step. Say which actions you took. Upload success alone cannot confirm DataVendor notification or evaluation. Stop here unless the vendor requested a metadata review.
 
 ## Require a second confirmation for every listing write
 

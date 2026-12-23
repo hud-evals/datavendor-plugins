@@ -1,13 +1,13 @@
 ---
 name: datavendor-onboarding
-description: Help a vendor set up the DataVendor CLI, sign in, confirm the right team, and fill in seller onboarding before a first upload for HUD evaluation.
+description: Help a vendor set up the DataVendor CLI, sign in, confirm the right team, and fill in seller onboarding before a first upload for DataVendor evaluation.
 ---
 
-# Get ready to upload an asset for HUD evaluation
+# Get ready to upload an asset for DataVendor evaluation
 
 For seller application answers, start with **Fill in seller onboarding** below. For upload setup, tell the vendor:
 
-> You can upload a sample, the full dataset, or both. Your team and HUD can review the data and its metadata. Uploading alone gives buyers no access. I’ll ask before uploading and stop after verification. I won’t create or change a listing as part of setup or upload.
+> You can upload a sample, the full dataset, or both. Your team and DataVendor can review the data and its metadata. Uploading alone gives buyers no access. I’ll ask before uploading and stop after verification. I won’t create or change a listing as part of setup or upload.
 
 For an existing asset, check prior sharing before describing who can see it. A private listing can already have authorized buyers.
 
@@ -34,9 +34,9 @@ For standalone CLI use, keep a previously confirmed profile or start with `PROFI
 
 ## Confirm the destination
 
-Ask the vendor to verify the active account, endpoint, and team locally. Stop on a mismatch or access denial. If HUD invited the vendor, have them accept the invitation in their browser and use that team. Otherwise, have them complete vendor setup in DataVendor.
+Ask the vendor to verify the active account, endpoint, and team locally. Stop on a mismatch or access denial. If DataVendor invited the vendor, have them accept the invitation in their browser and use that team. Otherwise, have them complete vendor setup in DataVendor.
 
-Before an upload for HUD evaluation, ask an authorized team member to check Settings > Agreements. The team needs the Mutual NDA and Vendor Platform Access Agreement, plus the Data Processing Addendum when the data has personal data. Have them accept only the missing documents themselves. Never accept terms for them. The Vendor Data Sharing Agreement is required only when publishing a listing.
+Before an upload for DataVendor evaluation, ask an authorized team member to check Settings > Agreements. The team needs the Mutual NDA and Vendor Platform Access Agreement, plus the Data Processing Addendum when the data has personal data. Have them accept only the missing documents themselves. Never accept terms for them. The Vendor Data Sharing Agreement is required only when publishing a listing.
 
 The local CLI can upload without MCP. Only offer a customer MCP connection if the vendor wants remote queries. It has its own authorization and cannot send a local folder.
 
@@ -56,14 +56,14 @@ Follow the CLI setup and destination checks above first.
 2. Use the environment and team UUID from the seller's onboarding page. If starting without a copied prompt, have the vendor verify the website team against the private output of `dv --profile "$PROFILE" --output json auth whoami`. Keep the verified UUID as TEAM_ID. Stop on a mismatch with the page or plugin. Keep the same profile, ENV and TEAM_ID on every retry.
 3. Read the saved answers and revision privately with `dv --profile "$PROFILE" --output json onboarding show --expect-env "$ENV" --expect-team "$TEAM_ID"`. Use only the vendor's words and public facts. Ask the vendor for legal answers before saving them, including who signs, training rights, earlier licensing, sharing limits and data held for partners. Leave personal_data and personal_data_countries for the vendor to answer on the website. Never send either field in a patch.
 4. Pipe a JSON object of only the changed answers to `dv --profile "$PROFILE" onboarding set - --revision N --expect-env "$ENV" --expect-team "$TEAM_ID"`. Use the latest revision. After a conflict or timeout, repeat the guarded read and reconcile changes before retrying. If dv asks for confirmation, show the vendor the team and proposed clear or list replacement. Only after explicit approval, repeat the identical command and input with `--confirm CODE`.
-5. When `saved_in` is `setup`, HUD set the team up and the answers are its setup answers: legal_entity_name and declarations, changed key by key. The vendor confirms them on the website at `continue_at`; dv cannot finish setup.
+5. When `saved_in` is `setup`, DataVendor set the team up and the answers are its setup answers: legal_entity_name and declarations, changed key by key. The vendor confirms them on the website at `continue_at`; dv cannot finish setup.
 6. Leave submission, reapplication, agreements, confirming setup and changes to an existing seller profile to the vendor on the website.
 
 ## Hand off to the upload guide
 
 For setup alone, report which check passed or what still needs attention. For a standalone CLI installation, read the bundled guide offline with `dv skill show datavendor-assets`. It works without a second Skill installation. Follow its type and source checks before asking for permission to upload.
 
-For seller onboarding, ask the vendor to return to the website after verification. Their submission needs at least one completed upload, either a sample or the full dataset. Have them confirm their rights and choose **Submit for review** themselves. The `dv --profile "$PROFILE" asset upload-complete` command only notifies HUD about Inventory uploads.
+For seller onboarding, ask the vendor to return to the website after verification. Their submission needs at least one completed upload, either a sample or the full dataset. Have them confirm their rights and choose **Submit for review** themselves. The `dv --profile "$PROFILE" asset upload-complete` command only notifies DataVendor about Inventory uploads.
 
 ## If the vendor asks about a listing
 
