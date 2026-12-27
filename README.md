@@ -1,4 +1,4 @@
-# datavendor 0.12.0
+# datavendor 0.12.1
 
 Prepare a private upload for DataVendor evaluation and verify delivery on DataVendor.
 
